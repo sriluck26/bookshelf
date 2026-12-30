@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "category": "Fiction",
+    "year": 1911,
+    "description": "An orphaned girl discovers a hidden, neglected walled garden on her uncle's Yorkshire estate and brings it back to life."
+  },
+  {
+    "id": 2,
+    "title": "The Time Machine",
+    "author": "H. G. Wells",
+    "category": "Science fiction",
+    "year": 1895,
+    "description": "A Victorian scientist invents a machine that carries him hundreds of thousands of years into the future of human evolution."
+  },
+  {
+    "id": 3,
+    "title": "Little Women",
+    "author": "Louisa May Alcott",
+    "category": "Fiction",
+    "year": 1868,
+    "description": "The four March sisters navigate family life, ambition, and coming of age in New England during the American Civil War."
+  },
+  {
+    "id": 4,
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "category": "Mystery",
+    "year": 1902,
+    "description": "Sherlock Holmes and Dr. Watson investigate a legendary spectral hound haunting a noble family on the Devonshire moors."
+  },
+  {
+    "id": 5,
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "category": "History",
+    "year": 1859,
+    "description": "Set in London and Paris before and during the French Revolution, following lives caught between oppression and upheaval."
+  },
+  {
+    "id": 6,
+    "title": "The Moonstone",
+    "author": "Wilkie Collins",
+    "category": "Mystery",
+    "year": 1868,
+    "description": "A priceless Indian diamond vanishes from an English country house, sparking a multi-perspective detective investigation."
+  },
+  {
+    "id": 7,
+    "title": "Jane Eyre",
+    "author": "Charlotte Brontë",
+    "category": "Fiction",
+    "year": 1847,
+    "description": "An independent governess uncovers dark secrets at Thornfield Hall while falling in love with her brooding employer, Mr. Rochester."
+  },
+  {
+    "id": 8,
+    "title": "The Story of My Life",
+    "author": "Helen Keller",
+    "category": "Biography",
+    "year": 1903,
+    "description": "Helen Keller recounts her childhood after losing her sight and hearing and how teacher Anne Sullivan helped her learn to communicate."
+  },
+  {
+    "id": 9,
+    "title": "The Lost World",
+    "author": "Arthur Conan Doyle",
+    "category": "Adventure",
+    "year": 1912,
+    "description": "Professor Challenger leads an expedition to a remote South American plateau where prehistoric dinosaurs still survive."
+  },
+  {
+    "id": 10,
+    "title": "The War of the Worlds",
+    "author": "H. G. Wells",
+    "category": "Science fiction",
+    "year": 1898,
+    "description": "Martians invade southern England with tripod fighting machines, forcing humanity into a desperate struggle for survival."
+  },
+  {
+    "id": 11,
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "category": "Adventure",
+    "year": 1883,
+    "description": "Young Jim Hawkins sets sail with a pirate crew led by Long John Silver in search of buried gold on a remote island."
+  },
+  {
+    "id": 12,
+    "title": "Anne of Green Gables",
+    "author": "L. M. Montgomery",
+    "category": "Fiction",
+    "year": 1908,
+    "description": "An imaginative red-haired orphan is mistakenly sent to live with two middle-aged siblings on Prince Edward Island."
+  },
+  {
+    "id": 13,
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank Baum",
+    "category": "Fantasy",
+    "year": 1900,
+    "description": "Swept away by a Kansas cyclone, Dorothy travels down the Yellow Brick Road with new friends to find a way home."
+  },
+  {
+    "id": 14,
+    "title": "The Jungle Book",
+    "author": "Rudyard Kipling",
+    "category": "Adventure",
+    "year": 1894,
+    "description": "Raised by wolves in the Indian jungle, Mowgli learns the law of the wild from Baloo and Bagheera while evading Shere Khan."
+  },
+  {
+    "id": 15,
+    "title": "Emma",
+    "author": "Jane Austen",
+    "category": "Fiction",
+    "year": 1815,
+    "description": "A wealthy, well-meaning young woman meddles in the romantic lives of her neighbors in Regency England with comic results."
+  },
+  {
+    "id": 16,
+    "title": "The Invisible Man",
+    "author": "H. G. Wells",
+    "category": "Science fiction",
+    "year": 1897,
+    "description": "A scientist discovers how to make himself invisible, only to descend into madness when he cannot reverse the experiment."
+  },
+  {
+    "id": 17,
+    "title": "Moby-Dick",
+    "author": "Herman Melville",
+    "category": "Adventure",
+    "year": 1851,
+    "description": "Sailor Ishmael joins Captain Ahab's obsessive, perilous whaling voyage across the oceans to hunt a giant white sperm whale."
+  },
+  {
+    "id": 18,
+    "title": "The Woman in White",
+    "author": "Wilkie Collins",
+    "category": "Mystery",
+    "year": 1860,
+    "description": "A late-night encounter with a mysterious woman dressed in white draws a young drawing master into a web of deceit and stolen identity."
+  },
+  {
+    "id": 19,
+    "title": "The Scarlet Pimpernel",
+    "author": "Baroness Orczy",
+    "category": "History",
+    "year": 1905,
+    "description": "A seemingly foppish English aristocrat secretly rescues French nobles from the guillotine during the Reign of Terror."
+  },
+  {
+    "id": 20,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Fiction",
+    "year": 1813,
+    "description": "Elizabeth Bennet and the proud Mr. Darcy overcome first impressions, class expectations, and family scandals in rural England."
+  },
+  {
+    "id": 21,
+    "title": "Gamperaliya",
+    "author": "Martin Wickramasinghe",
+    "category": "Fiction",
+    "year": 1944,
+    "description": "A landmark Sinhala novel chronicling the decline of a traditional southern Sri Lankan aristocratic family amid modernization."
+  },
+  {
+    "id": 22,
+    "title": "Madol Doova",
+    "author": "Martin Wickramasinghe",
+    "category": "Adventure",
+    "year": 1947,
+    "description": "Two mischievous boys run away from home in southern Sri Lanka and build an independent life on a small uninhabited river island."
+  },
+  {
+    "id": 23,
+    "title": "Viragaya",
+    "author": "Martin Wickramasinghe",
+    "category": "Fiction",
+    "year": 1956,
+    "description": "An introspective portrait of Aravinda, a gentle, detached young man struggling with love, family duty, and social expectations."
+  },
+  {
+    "id": 24,
+    "title": "Kaliyugaya",
+    "author": "Martin Wickramasinghe",
+    "category": "Fiction",
+    "year": 1957,
+    "description": "The second book in the Gamperaliya trilogy follows the next generation moving to Colombo and adapting to urban life."
+  },
+  {
+    "id": 25,
+    "title": "Yuganthaya",
+    "author": "Martin Wickramasinghe",
+    "category": "Fiction",
+    "year": 1949,
+    "description": "The final novel of the trilogy explores generational conflict between a wealthy industrialist and his socialist-minded son."
+  },
+  {
+    "id": 26,
+    "title": "Upanda Sita",
+    "author": "Martin Wickramasinghe",
+    "category": "Biography",
+    "year": 1961,
+    "description": "Martin Wickramasinghe's autobiography reflecting on his childhood in Koggala, early education, and growth as a writer."
+  },
+  {
+    "id": 27,
+    "title": "Rohini",
+    "author": "Martin Wickramasinghe",
+    "category": "History",
+    "year": 1929,
+    "description": "A historical romance set in ancient Sri Lanka during the reign of King Dutugemunu, blending courage, loyalty, and adventure."
+  },
+  {
+    "id": 28,
+    "title": "Amba Yahaluwo",
+    "author": "T. B. Ilangaratne",
+    "category": "Adventure",
+    "year": 1957,
+    "description": "The heartwarming story of two inseparable childhood friends, Nimal and Sunil, whose bond endures despite class differences."
+  },
+  {
+    "id": 29,
+    "title": "Magul Kama",
+    "author": "Kumaratunga Munidasa",
+    "category": "Fiction",
+    "year": 1939,
+    "description": "A classic humorous Sinhala tale celebrating traditional village customs, wit, and festive hospitality."
+  },
+  {
+    "id": 30,
+    "title": "Manikkawatha",
+    "author": "Mahinda Prasad Masimbula",
+    "category": "History",
+    "year": 2015,
+    "description": "A vivid historical novel tracing generations of village life, resilience, and transformation in Sabaragamuwa."
+  }
+]
