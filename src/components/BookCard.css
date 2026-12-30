@@ -1,0 +1,38 @@
+.card {
+  padding: 20px;
+  background: white;
+  border: 1px solid #cedbd3;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.card h2 {
+  font-size: 21px;
+  margin: 6px 0;
+}
+
+.cover {
+  display: grid;
+  place-items: center;
+  background: #245843;
+  color: white;
+  width: 70px;
+  flex: none;
+  height: 104px;
+  border-left: 6px solid #0003;
+  border-radius: 4px;
+}
+
+.c2 {
+  background: #334e75;
+}
+
+.c3 {
+  background: #994330;
+}
+
+.c4 {
+  background: #70436c;
+}
