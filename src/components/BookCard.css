@@ -6,6 +6,13 @@
   display: flex;
   align-items: center;
   gap: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
 }
 
 .card h2 {

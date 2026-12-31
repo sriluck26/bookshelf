@@ -1,8 +1,12 @@
+import { useState } from "react";
+import { categories } from "../types/book";
 import { useLibrary } from "../store/library";
 import BookCard from "../components/BookCard";
 
 export default function CataloguePage() {
   const { books, status, load } = useLibrary();
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [query, setQuery] = useState<string>("");
 
   if (status === "loading") return <p role="status">Loading books…</p>;
   if (status === "failed") {
@@ -15,22 +19,66 @@ export default function CataloguePage() {
     );
   }
 
+  const filteredBooks = books.filter((book) => {
+    const matchesCategory =
+      selectedCategory === "All" || book.category === selectedCategory;
+
+    const q = query.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      book.title.toLowerCase().includes(q) ||
+      book.author.toLowerCase().includes(q);
+
+    return matchesCategory && matchesSearch;
+  });
+
   return (
     <section>
       <header>
         <small>All Books</small>
         <h1>Book Catalogue</h1>
-        <p>{books.length} books</p>
+        <p>
+          Showing {filteredBooks.length} of {books.length} books
+        </p>
       </header>
 
-      {books.length > 0 ? (
+      <div className="filters">
+        <label>
+          Search{" "}
+          <input
+            type="search"
+            placeholder="Title or author..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+
+        <div role="group" aria-label="Filter by category">
+          {["All", ...categories].map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              aria-pressed={selectedCategory === cat}
+              onClick={() => setSelectedCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filteredBooks.length > 0 ? (
         <div className="grid">
-          {books.map((book) => (
+          {filteredBooks.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}
         </div>
       ) : (
-        <p role="status">The catalogue is empty.</p>
+        <p role="status">
+          {books.length
+            ? "No matches. Clear the filters to see all books."
+            : "The catalogue is empty."}
+        </p>
       )}
     </section>
   );

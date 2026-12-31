@@ -1,0 +1,100 @@
+
+/* Main page layout */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f5f8fc;
+  color: #1e293b;
+}
+
+/* Header */
+header {
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* Navigation bar */
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  padding: 18px 5%;
+  box-sizing: border-box;
+}
+
+/* BookShelf logo / name */
+header nav span {
+  font-size: 34px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-right: auto;
+}
+
+/* Navigation links */
+header nav a {
+  text-decoration: none;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Hover effect */
+header nav a:hover {
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+/* Active navigation link */
+header nav a.active {
+  color: #2563eb;
+  background-color: #eff6ff;
+  font-weight: 600;
+}
+
+/* Main content area */
+main {
+  width: 100%;
+  min-height: calc(100vh - 140px);
+  padding: 32px 5%;
+  box-sizing: border-box;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  padding: 20px 5%;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+footer small {
+  font-size: inherit;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  header nav {
+    gap: 12px;
+    padding: 16px 5%;
+    flex-wrap: wrap;
+  }
+
+  header nav span {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  main {
+    padding: 24px 5%;
+  }
+}
