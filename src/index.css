@@ -14,3 +14,32 @@ a { color: #145741; }
   gap: 16px;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
+
+.filters button {
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.filters button[aria-pressed="true"] {
+  background: #1d4ed8;
+  color: white;
+}
+
+.details {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.details .cover {
+  width: 200px;
+  height: 280px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .details {
+    flex-direction: column;
+  }
+}
