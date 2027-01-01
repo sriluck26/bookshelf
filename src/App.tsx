@@ -45,6 +45,10 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route element={<Guard role="admin" />}>
             <Route path="/add" element={<AddBookPage />} />
+            <Route
+              path="/books/:id/edit"
+              element={<AddBookPage mode="edit" />}
+            />
           </Route>
         </Route>
       </Routes>

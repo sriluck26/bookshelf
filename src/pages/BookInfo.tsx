@@ -1,10 +1,12 @@
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { useLibrary } from "../store/library";
 
 export default function BookDetailsPage() {
   const { id } = useParams();
   const { books, status, load, user, deleteBook } = useLibrary();
   const navigate = useNavigate();
+  const location = useLocation();
+  const message = (location.state as { message?: string } | null)?.message;
 
   if (status === "loading") return <p role="status">Loading book details…</p>;
   if (status === "failed") {
@@ -40,6 +42,12 @@ export default function BookDetailsPage() {
     <>
       <Link to="/catalogue">← Back to Catalogue</Link>
 
+      {message && (
+        <p role="status" className="notice">
+          {message}
+        </p>
+      )}
+
       <article className="details">
         <div aria-hidden="true" className={"cover c" + (book.id % 5)}>
           <span>{book.year}</span>
@@ -64,7 +72,12 @@ export default function BookDetailsPage() {
 
           {user?.role === "admin" && (
             <div className="book-actions">
-              <button type="button">Update book</button>
+              <button
+                type="button"
+                onClick={() => navigate(`/books/${book.id}/edit`)}
+              >
+                Update book
+              </button>
               <button type="button" onClick={() => handleDelete(book.id, book.title)}>
                 Delete book
               </button>

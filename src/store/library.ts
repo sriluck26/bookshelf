@@ -16,6 +16,7 @@ interface Library {
   user: { username: string; role: Role; token: string } | null;
   load: () => Promise<void>;
   addBook: (draft: BookDraft) => Book;
+  updateBook: (id: number, draft: BookDraft) => Book;
   login: (username: string, password: string) => boolean;
   logout: () => void;
   deleteBook: (id: number) => void;
@@ -46,6 +47,23 @@ export const useLibrary = create<Library>((set, get) => ({
     const newBook: Book = { id, ...draft };
     set({ books: [newBook, ...books] });
     return newBook;
+  },
+
+  updateBook: (id, draft) => {
+    if (get().user?.role !== "admin") {
+      throw new Error("Sign in as an administrator.");
+    }
+
+    const existing = get().books.find((book) => book.id === id);
+    if (!existing) {
+      throw new Error("Book not found.");
+    }
+
+    const updated: Book = { id, ...draft };
+    set({
+      books: get().books.map((book) => (book.id === id ? updated : book)),
+    });
+    return updated;
   },
 
   deleteBook: (id) => {
