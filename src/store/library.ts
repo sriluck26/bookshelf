@@ -18,6 +18,7 @@ interface Library {
   addBook: (draft: BookDraft) => Book;
   login: (username: string, password: string) => boolean;
   logout: () => void;
+  deleteBook: (id: number) => void;
 }
 
 export const useLibrary = create<Library>((set, get) => ({
@@ -46,6 +47,12 @@ export const useLibrary = create<Library>((set, get) => ({
     set({ books: [newBook, ...books] });
     return newBook;
   },
+
+  deleteBook: (id) => {
+  if (get().user?.role !== "admin") return;
+  set({ books: get().books.filter((book) => book.id !== id) });
+},
+  
 
   login: (username, password) => {
     const found = users.find((u) => u.username === username);

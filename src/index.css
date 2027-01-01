@@ -133,3 +133,20 @@ a { color: #145741; }
   color: #b91c1c;
   font-size: 13px;
 }
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.notice {
+  background-color: #d7f0df;
+  border: 1px solid #bfdbfe;
+  color: #050812;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}

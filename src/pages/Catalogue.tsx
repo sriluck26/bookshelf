@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { categories } from "../types/book";
 import { useLibrary } from "../store/library";
 import BookCard from "../components/BookCard";
@@ -7,6 +8,8 @@ export default function CataloguePage() {
   const { books, status, load } = useLibrary();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [query, setQuery] = useState<string>("");
+  const location = useLocation();
+  const message = (location.state as { message?: string } | null)?.message;
 
   if (status === "loading") return <p role="status">Loading books…</p>;
   if (status === "failed") {
@@ -34,8 +37,13 @@ export default function CataloguePage() {
 
   return (
     <section>
+      {message && (
+        <p role="status" className="notice">
+          {message}
+        </p>
+      )}
+
       <header>
-        <small>All Books</small>
         <h1>Book Catalogue</h1>
         <p>
           Showing {filteredBooks.length} of {books.length} books

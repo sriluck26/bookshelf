@@ -19,11 +19,10 @@ export default function HomePage() {
   return (
     <>
       <section>
-        <small>Welcome</small>
-        <h1>BookShelf Library</h1>
+        <small>Welcome to BookShelf Library</small>
+        <h1>Discover More. Read More.</h1>
         <p>
-          Explore our collection of <strong>{books.length}</strong> English and
-          Sri Lankan books.
+          Explore our collection of English and Sri Lankan books.
         </p>
         <Link to="/catalogue">Browse all {books.length} books →</Link>
       </section>
