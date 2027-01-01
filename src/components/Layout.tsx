@@ -1,15 +1,24 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import "./Layout.css";
+import { useLibrary } from "../store/library";
 
 export default function Layout() {
+  const { user, logout } = useLibrary();
+  const navigate = useNavigate();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
   };
 
   return (
     <>
       <header className="site-header">
-        <nav>
+        <nav aria-label="Main">
           <img
             className="site-logo"
             src={`${import.meta.env.BASE_URL}Logo.jpg`}
@@ -19,6 +28,18 @@ export default function Layout() {
             Home
           </NavLink>
           <NavLink to="/catalogue">Catalogue</NavLink>
+
+          {user?.role === "admin" && (
+            <NavLink to="/add">Add book</NavLink>
+          )}
+
+          {user ? (
+            <button type="button" onClick={handleLogout}>
+              Log out ({user.username})
+            </button>
+          ) : (
+            <NavLink to="/login">Log in</NavLink>
+          )}
         </nav>
       </header>
 
@@ -34,10 +55,9 @@ export default function Layout() {
         className="back-to-top"
         type="button"
         aria-label="Back to top"
-        title="Back to top"
         onClick={scrollToTop}
       >
-        ↑ Top
+        Back to top
       </button>
     </>
   );

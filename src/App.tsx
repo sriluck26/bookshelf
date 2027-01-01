@@ -1,12 +1,32 @@
 import { useEffect } from "react";
-import { HashRouter, Routes, Route } from "react-router-dom";
-import { useLibrary } from "./store/library";
+import { HashRouter, Routes, Route, Navigate, Outlet, Link, useLocation } from "react-router-dom";
+import { useLibrary, type Role } from "./store/library";
 import Layout from "./components/Layout";
 import HomePage from "./pages/Home";
 import CataloguePage from "./pages/Catalogue";
 import BookDetailsPage from "./pages/BookInfo";
 import AddBookPage from "./pages/AddBook";
+import LoginPage from "./pages/UserLogin";
 
+export function Guard({ role }: { role: Role }) {
+  const user = useLibrary((s) => s.user);
+  const { pathname } = useLocation();
+
+  if (!user?.token) {
+    return <Navigate replace to="/login" state={{ from: pathname }} />;
+  }
+
+  if (user.role !== role) {
+    return (
+      <section>
+        <h1>Access restricted</h1>
+        <Link to="/catalogue">Back to catalogue</Link>
+      </section>
+    );
+  }
+
+  return <Outlet />;
+}
 
 export default function App() {
   const load = useLibrary((state) => state.load);
@@ -22,7 +42,10 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/catalogue" element={<CataloguePage />} />
           <Route path="/books/:id" element={<BookDetailsPage />} />
-          <Route path="/add" element={<AddBookPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route element={<Guard role="admin" />}>
+            <Route path="/add" element={<AddBookPage />} />
+          </Route>
         </Route>
       </Routes>
     </HashRouter>
