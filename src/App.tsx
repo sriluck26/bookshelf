@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 import HomePage from "./pages/Home";
 import CataloguePage from "./pages/Catalogue";
 import BookDetailsPage from "./pages/BookInfo";
+import AddBookPage from "./pages/AddBook";
 
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/catalogue" element={<CataloguePage />} />
           <Route path="/books/:id" element={<BookDetailsPage />} />
+          <Route path="/add" element={<AddBookPage />} />
         </Route>
       </Routes>
     </HashRouter>
