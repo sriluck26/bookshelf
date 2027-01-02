@@ -1,12 +1,15 @@
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { useLibrary } from "../store/library";
+import { useState } from "react";
 
 export default function BookDetailsPage() {
   const { id } = useParams();
-  const { books, status, load, user, deleteBook } = useLibrary();
+  const { books, status, load, user, loans, deleteBook, borrowBook, returnBook } =
+    useLibrary();
   const navigate = useNavigate();
   const location = useLocation();
   const message = (location.state as { message?: string } | null)?.message;
+  const [feedback, setFeedback] = useState("");
 
   if (status === "loading") return <p role="status">Loading book details…</p>;
   if (status === "failed") {
@@ -32,6 +35,20 @@ export default function BookDetailsPage() {
     );
   }
 
+  const loan = loans.find((l) => l.bookId === book.id);
+
+  function handleBorrow(bookId: number) {
+    setFeedback(
+      borrowBook(bookId) ? "Book borrowed." : "Could not borrow this book."
+    );
+  }
+
+  function handleReturn(bookId: number) {
+    setFeedback(
+      returnBook(bookId) ? "Book returned." : "Could not return this book."
+    );
+  }
+
   function handleDelete(bookId: number, title: string) {
     if (!window.confirm(`Delete "${title}"?`)) return;
     deleteBook(bookId);
@@ -42,9 +59,9 @@ export default function BookDetailsPage() {
     <>
       <Link to="/catalogue">← Back to Catalogue</Link>
 
-      {message && (
+      {(feedback || message) && (
         <p role="status" className="notice">
-          {message}
+          {feedback || message}
         </p>
       )}
 
@@ -62,11 +79,28 @@ export default function BookDetailsPage() {
             {book.year}
           </p>
           <p className="details-desc">{book.description}</p>
+          {user ? (
+           <p>
+            <strong>Status:</strong> {loan ? "On loan" : "Available"}
+           </p>
+          ) : (
+           <p>
+            <Link to="/login">Log in to see availability</Link>
+           </p>
+    )}
 
           {user?.role === "member" && (
             <div className="book-actions">
-              <button type="button">Borrow book</button>
-              <button type="button">Return book</button>
+              {!loan && (
+                <button type="button" onClick={() => handleBorrow(book.id)}>
+                  Borrow book
+                </button>
+              )}
+              {loan?.username === user.username && (
+                <button type="button" onClick={() => handleReturn(book.id)}>
+                  Return book
+                </button>
+              )}
             </div>
           )}
 
@@ -78,7 +112,11 @@ export default function BookDetailsPage() {
               >
                 Update book
               </button>
-              <button type="button" onClick={() => handleDelete(book.id, book.title)}>
+              <button
+                type="button"
+                disabled={Boolean(loan)}
+                onClick={() => handleDelete(book.id, book.title)}
+              >
                 Delete book
               </button>
             </div>

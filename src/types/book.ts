@@ -19,3 +19,8 @@ description: string;
 }
 
 export type BookDraft = Omit<Book, 'id'>
+
+export interface Loan {
+  bookId: number;
+  username: string;
+}

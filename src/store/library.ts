@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { getBooks } from "../services/bookservice";
-import type { Book, BookDraft } from "../types/book";
+import type { Book, BookDraft, Loan } from "../types/book";
 
 export type Role = "admin" | "member";
 
@@ -14,18 +14,22 @@ interface Library {
   books: Book[];
   status: "loading" | "ready" | "failed";
   user: { username: string; role: Role; token: string } | null;
+  loans: Loan[];
   load: () => Promise<void>;
   addBook: (draft: BookDraft) => Book;
   updateBook: (id: number, draft: BookDraft) => Book;
   login: (username: string, password: string) => boolean;
   logout: () => void;
   deleteBook: (id: number) => void;
+  borrowBook: (bookId: number) => boolean;
+  returnBook: (bookId: number) => boolean;
 }
 
 export const useLibrary = create<Library>((set, get) => ({
   books: [],
   status: "loading",
   user: null,
+  loans: [],
 
   load: async () => {
     if (get().status === "ready") return;
@@ -68,7 +72,25 @@ export const useLibrary = create<Library>((set, get) => ({
 
   deleteBook: (id) => {
   if (get().user?.role !== "admin") return;
+  if (get().loans.some((l) => l.bookId === id)) return;
   set({ books: get().books.filter((book) => book.id !== id) });
+},
+
+  borrowBook: (bookId) => {
+    const { user, loans } = get();
+    if (user?.role !== "member") return false;           // members only
+    if (loans.some((l) => l.bookId === bookId)) return false; // already borrowed
+    set({ loans: [...loans, { bookId, username: user.username }] });
+    return true;
+},
+
+  returnBook: (bookId) => {
+    const { user, loans } = get();
+    if (user?.role !== "member") return false;
+    const isMine = (l: Loan) => l.bookId === bookId && l.username === user.username;
+    if (!loans.some(isMine)) return false;            
+    set({ loans: loans.filter((l) => !isMine(l)) });
+    return true;
 },
   
 

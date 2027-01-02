@@ -33,6 +33,9 @@ export default function Layout() {
             <NavLink to="/add">Add book</NavLink>
           )}
 
+          {user?.role === "member" && (
+            <NavLink to="/loans">My Loans</NavLink>)}
+
           {user ? (
             <button type="button" onClick={handleLogout}>
               Log out ({user.username})
@@ -40,6 +43,7 @@ export default function Layout() {
           ) : (
             <NavLink to="/login">Log in</NavLink>
           )}
+
         </nav>
       </header>
 
@@ -49,6 +53,8 @@ export default function Layout() {
 
       <footer>
         <small>BookShelf Library Catalogue</small>
+        <br />
+        <small>CW demo: Changes are lost when you refresh.</small>
       </footer>
 
       <button

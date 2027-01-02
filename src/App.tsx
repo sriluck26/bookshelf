@@ -7,6 +7,7 @@ import CataloguePage from "./pages/Catalogue";
 import BookDetailsPage from "./pages/BookInfo";
 import AddBookPage from "./pages/AddBook";
 import LoginPage from "./pages/UserLogin";
+import MyLoans from "./pages/Loans";
 
 export function Guard({ role }: { role: Role }) {
   const user = useLibrary((s) => s.user);
@@ -43,6 +44,9 @@ export default function App() {
           <Route path="/catalogue" element={<CataloguePage />} />
           <Route path="/books/:id" element={<BookDetailsPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route element={<Guard role="member" />}>
+            <Route path="/loans" element={<MyLoans />} />
+          </Route>
           <Route element={<Guard role="admin" />}>
             <Route path="/add" element={<AddBookPage />} />
             <Route
