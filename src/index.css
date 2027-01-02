@@ -73,6 +73,20 @@ a { color: #145741; }
     height: 210px;
   }
 }
+
+.book-actions button {
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.book-actions button.danger { background: #b91c1c; border-color: #b91c1c; }
+.book-actions button:disabled { background: #64748b; border-color: #64748b; cursor: not-allowed; }
+
  /* add Book */
 .book-form {
   display: flex;
