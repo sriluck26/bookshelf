@@ -1,6 +1,6 @@
+import { useRef, useState } from "react";
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { useLibrary } from "../store/library";
-import { useState } from "react";
 
 export default function BookDetailsPage() {
   const { id } = useParams();
@@ -10,6 +10,7 @@ export default function BookDetailsPage() {
   const location = useLocation();
   const message = (location.state as { message?: string } | null)?.message;
   const [feedback, setFeedback] = useState("");
+  const deleteDialogRef = useRef<HTMLDialogElement>(null);
 
   if (status === "loading") return <p role="status">Loading book details…</p>;
   if (status === "failed") {
@@ -17,7 +18,7 @@ export default function BookDetailsPage() {
       <section>
         <h1>Catalogue unavailable</h1>
         <p role="alert">Could not load the book details.</p>
-        <button onClick={load}>Try again</button>
+        <button type="button" onClick={load}>Try again</button>
       </section>
     );
   }
@@ -49,8 +50,7 @@ export default function BookDetailsPage() {
     );
   }
 
-  function handleDelete(bookId: number, title: string) {
-    if (!window.confirm(`Delete "${title}"?`)) return;
+  function confirmDelete(bookId: number, title: string) {
     deleteBook(bookId);
     navigate("/catalogue", { state: { message: `"${title}" was deleted.` } });
   }
@@ -79,15 +79,18 @@ export default function BookDetailsPage() {
             {book.year}
           </p>
           <p className="details-desc">{book.description}</p>
+
           {user ? (
-           <p>
-            <strong>Status:</strong> {loan ? "On loan" : "Available"}
-           </p>
+            <p>
+              <strong>Status:</strong> {loan ? "On loan" : "Available"}
+            </p>
           ) : (
-           <p>
-            <Link to="/login">Log in to see availability</Link>
-           </p>
-    )}
+            <p>
+              <Link to="/login" state={{ from: location.pathname }}>
+                Log in to see availability
+              </Link>
+            </p>
+          )}
 
           {user?.role === "member" && (
             <div className="book-actions">
@@ -114,15 +117,38 @@ export default function BookDetailsPage() {
               </button>
               <button
                 type="button"
+                className="danger"
                 disabled={Boolean(loan)}
-                onClick={() => handleDelete(book.id, book.title)}
+                onClick={() => deleteDialogRef.current?.showModal()}
               >
                 Delete book
               </button>
+              {loan && <small>On loan, so it can't be deleted.</small>}
             </div>
           )}
         </div>
       </article>
+
+      <dialog
+        ref={deleteDialogRef}
+        className="delete-modal"
+        aria-labelledby="delete-modal-title"
+      >
+        <h2 id="delete-modal-title">Delete this book?</h2>
+        <p>"{book.title}" will be removed from the catalogue.</p>
+        <div className="book-actions">
+          <button type="button" onClick={() => deleteDialogRef.current?.close()}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="danger"
+            onClick={() => confirmDelete(book.id, book.title)}
+          >
+            Delete book
+          </button>
+        </div>
+      </dialog>
     </>
   );
 }

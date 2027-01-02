@@ -18,14 +18,19 @@ export default function HomePage() {
 
   return (
     <>
-      <section>
-        <small>Welcome to BookShelf Library</small>
-        <h1>Discover More. Read More.</h1>
-        <p>
-          Explore our collection of English and Sri Lankan books.
-        </p>
-        <Link to="/catalogue">Browse all {books.length} books →</Link>
+      <section className="hero">
+        <div>
+          <small>Welcome to BookShelf Library</small>
+          <h1>Discover More. Read More.</h1>
+          <p>Explore our collection of English and Sri Lankan books.</p>
+          <Link to="/catalogue" className="hero-button">
+            Browse all {books.length} books →
+          </Link>
+        </div>
+
+        <img src={`${import.meta.env.BASE_URL}books_img.png`} alt="" className="hero-image" />
       </section>
+      
 
       <section>
         <h2>Featured Books</h2>

@@ -7,6 +7,7 @@
   align-items: center;
   gap: 18px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
 }
 
 .card:hover,
@@ -15,9 +16,20 @@
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
 }
 
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
 .card h2 {
   font-size: 21px;
   margin: 6px 0;
+}
+
+.card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* stretches the title link over the whole card */
 }
 
 .cover {

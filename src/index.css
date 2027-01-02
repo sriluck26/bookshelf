@@ -7,6 +7,13 @@ font: 16px/1.5 Arial, sans-serif;
 }
 main, nav, footer { width: min(1100px, 92%); margin: 24px auto; }
 h1, h2 { font-family: Georgia, serif; line-height: 1.2; }
+
+h2 {
+  margin: 40px 0 20px;
+  font-size: 28px;
+  color: #111a4a;
+}
+
 a { color: #145741; }
 
 .grid {
@@ -129,6 +136,31 @@ a { color: #145741; }
   outline-offset: 2px;
 }
 
+.book-form .form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.book-form .form-actions button {
+  align-self: auto;
+}
+
+.book-form .form-actions a {
+  margin-left: auto;
+  padding: 10px 20px;
+  color: #ffffff;
+  background: #b91c1c;
+  border: 1px solid #b91c1c;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
 .error {
   color: #b91c1c;
   font-size: 13px;
@@ -143,10 +175,135 @@ a { color: #145741; }
   border-radius: 8px;
   font-weight: 600;
 }
+/* Delete confirmation modal */
+.delete-modal {
+  box-sizing: border-box;
+  width: min(480px, calc(100% - 32px));
+  padding: 28px;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.delete-modal::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.delete-modal h2 {
+  margin: 0 0 10px;
+  color: #0f172a;
+}
+
+.delete-modal p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.delete-modal .book-actions {
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.delete-modal button {
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Cancel button */
+.delete-modal .book-actions button:not(.danger) {
+  color: #1d4ed8;
+  background: #edf5ff;
+  border: 1px solid #bfdbfe;
+}
+
+.delete-modal .book-actions button:not(.danger):hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+/* Delete button */
+.delete-modal .book-actions button.danger {
+  color: #ffffff;
+  background: #b91c1c;
+  border: 1px solid #b91c1c;
+}
+
+.delete-modal .book-actions button.danger:hover {
+  background: #991b1b;
+  border-color: #991b1b;
+}
+
+.delete-modal button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
 
 .book-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
+}
+
+/* Home page banner */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px 56px;
+  background: linear-gradient(90deg, #eef6ff, #d6eaff);
+  border-radius: 18px;
+  color: #111a4a;
+}
+
+.hero small {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 12px 0;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 400;
+}
+
+.hero .hero-button {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 20px;
+  color: #ffffff;
+  background: #1e2a8a;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero .hero-button:hover {
+  background: #111a4a;
+}
+
+.hero-image {
+  width: 40%;
+  max-width: 340px;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    flex-direction: column;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .hero-image {
+    width: 75%;
+  }
 }
